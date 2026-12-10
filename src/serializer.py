@@ -1,13 +1,14 @@
 import json
+from pathlib import Path
+import sqlite3
+from db_connection import db_connection
 
-data = {
-    'id': 1221,
-    'name': 'Hairun',
-    'skill': ('math', 'programming', 'statistic', 'electric')
-}
+with db_connection('users.db') as cursor:
+    cursor.execute("SELECT * FROM users")
+    rows = cursor.fetchall()
+    cols = [col[0] for col in cursor.description]
+    data = [dict(zip(cols, row)) for row in rows]
 
-json_data = json.dumps(data)
+print(json.dumps(data))
 
 
-print(f"Json: {json_data}")
-print(f"Json Load: {json.loads(json_data)}")
